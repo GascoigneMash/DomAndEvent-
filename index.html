@@ -8,6 +8,72 @@
     <script src="./script.js" defer></script>
 </head>
 <body>
-    
+    <div>
+        <h1>Team Management</h1>
+        <div>
+            <p>Add a new club to the league:</p>
+            <form id="teamForm">
+                <label for="teamName">Team Name:</label>
+                <input type="text" id="teamName" name="teamName">
+                <button type="submit" id="addTeamBtn">Add Team</button>
+            </form>
+            <p>New team starts with Zero matches and zero statistics</p>
+        </div>
+    </div>
+    <div>
+        <h1>Record match results </h1>
+        <p>Select two teams and enter their final scores.</p>
+        <div>
+            <form id="matchForm">
+                <label for="team1">Home Team:</label>
+                <select id="team1" name="team1">
+                    <!-- Options will be populated dynamically -->
+                </select>
+
+                <label for="team2">Away Team:</label>
+                <select id="team2" name="team2">
+                    <!-- Options will be populated dynamically -->
+                </select>
+
+                <label for="score1">Home Score:</label>
+                <input type="number" id="score1" name="score1">
+
+                <label for="score2">Away Score:</label>
+                <input type="number" id="score2" name="score2">
+
+                <button type="submit" id="recordMatchBtn">Record Match</button>
+            </form>
+        </div>
+    </div>
+    <div>
+    <h1>League Summary</h1>
+
+    <p>Total Teams: <span id="totalTeams"></span></p>
+    <p>Total Matches: <span id="totalMatches"></span></p>
+    <p>Total Goals: <span id="totalGoals"></span></p>
+</div>
+<div>
+    <h1>League Standings</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Position</th>
+                <th>Team</th>
+                <th>Played</th>
+                <th>Won</th>
+                <th>Drawn</th>
+                <th>Lost</th>
+                <th>Goals For</th>
+                <th>Goals Against</th>
+                <th>Goal Difference</th>
+                <th>Points</th>
+            </tr>
+        </thead>
+
+        <tbody id="leagueTableBody"></tbody>
+    </table>
+</div>
+
 </body>
 </html>
