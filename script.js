@@ -14,10 +14,129 @@ function render() {
             const pointsA = a.won * 3 + a.drawn;
             const pointsB = b.won * 3 + b.drawn;
             return pointsB - pointsA;
+            if (pointsB !== pointsA){ return pointsB - pointsA;}
+            
+            return (b.goalsFor - b.goalsAgainst) - (a.goalsFor - a.goalsAgainst);
         } else if (sortBy === "goalsFor") {
             return b.goalsFor - a.goalsFor;
-        } else if (sortBy === "goalsAgainst") {
-            return a.goalsAgainst - b.goalsAgainst;
         }
-    }
+    });
+
+
+const tbody = document.getElementById("league-table");
+const homeTeamInput = document.getElementById("home-team");
+const awayTeamInput = document.getElementById("away-team");
+tbody.innerHTML = "";
+homeTeamInput.innerHTML = "";
+awayTeamInput.innerHTML = "";
+
+teams.forEach((team, index) => {
+    const row = document.createElement("tr");
+    const points = team.won * 3 + team.drawn;
+    const goalDifference = team.goalsFor - team.goalsAgainst;
+    
+    const values = [
+        index + 1,
+        team.team,
+        team.played,
+        team.won,
+        team.drawn,
+        team.lost,
+        team.goalsFor,
+        team.goalsAgainst,
+        goalDifference,
+        points
+    
+    ];
+
+    values.forEach(value => {
+        const td = document.createElement("td");
+        td.textContent = value;
+        row.appendChild(td);
+    });
+    tbody.appendChild(row);
+
+    const homeOption = document.createElement("option");
+    homeOption.value = team.id;
+    homeOption.textContent = team.team;
+    homeTeamInput.appendChild(homeOption);
+
+    const awayOption = document.createElement("option");
+    awayOption.value = team.id;
+    awayOption.textContent = team.team;
+    awayTeamInput.appendChild(awayOption);
+});
+
 }
+
+document.getElementById("points").addEventListener("click", () => {
+    sortBy = "points";
+    render();
+});
+
+document.getElementById("gf").addEventListener("click", () => {
+    sortBy = "goalsFor";
+    render();
+});
+
+document.getElementById("record-results-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const homeTeamId = parseInt(document.getElementById("home-team").value);
+    const awayTeamId = parseInt(document.getElementById("away-team").value);
+    const homeScore = parseInt(document.getElementById("home-score").value);
+    const awayScore = parseInt(document.getElementById("away-score").value);
+
+    const homeTeam = teams.find(team => team.id === homeTeamId);
+    const awayTeam = teams.find(team => team.id === awayTeamId);
+
+     if (homeTeamId === awayTeamId) {
+        alert("Home and Away teams cannot be the same.");
+        return;
+    }
+    
+
+    if (homeScore > awayScore) {
+        homeTeam.won++;
+        awayTeam.lost++;
+    } else if (homeScore < awayScore) {
+        homeTeam.lost++;
+        awayTeam.won++;
+    } else {
+        homeTeam.drawn++;
+        awayTeam.drawn++;
+    }
+
+    homeTeam.played++;
+    awayTeam.played++;
+
+    homeTeam.goalsFor += homeScore;
+    homeTeam.goalsAgainst += awayScore;
+    awayTeam.goalsFor += awayScore;
+    awayTeam.goalsAgainst += homeScore;
+
+    event.target.reset();
+    render();
+});
+
+document.getElementById("add-team-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const nameInput = document.getElementById("team-name");
+    const newTeam = nameInput.value.trim();
+    if (!newTeam) return;
+    teams.push({
+        id: teams.length + 1,
+        team: newTeam,
+        played: 0,
+        won: 0,
+        drawn: 0,
+        lost: 0,
+        goalsFor: 0,
+        goalsAgainst: 0
+    });
+    event.target.reset();
+    render();
+});
+
+render();
+
+

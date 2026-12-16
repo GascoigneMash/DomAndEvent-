@@ -26,40 +26,38 @@
                     <th>Win</th>
                     <th>Draw</th>
                     <th>Loss</th>
-                    <th>GF</th>
-                    <th>GA</th>
-                    <th>GD</th>
-                    <th>Points</th>
+                    <th id="gf">GF</th>
+                    <th id="ga">GA</th>
+                    <th id="gd">GD</th>
+                    <th id="points">Points</th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody id="league-table">
+            
 
             </tbody>
         </table>
     </div>
-    <form>
+    <form id="record-results-form">
+
         <h2>Record Results</h2>
-        <label for="team">Team:</label>
-        <input type="text" id="team" name="team" required>
+        <label for="home-team">Home Team:</label>
+        <select id="home-team" name="home-team" required></select>
+        <label for="home-score">Home Score:</label>
+        <input type="number" id="home-score" name="home-score" required>
 
-        <label for="played">Played:</label>
-        <input type="number" id="played" name="played" required>
+        <label for="away-team">Away Team:</label>
+        <select id="away-team" name="away-team" required></select>
+        <label for="away-score">Away Score:</label>
+        <input type="number" id="away-score" name="away-score" required>
 
-        <label for="win">Win:</label>
-        <input type="number" id="win" name="win" required>
+        <button type="submit">Save Results</button>
+    </form>
 
-        <label for="draw">Draw:</label>
-        <input type="number" id="draw" name="draw" required>
-
-        <label for="loss">Loss:</label>
-        <input type="number" id="loss" name="loss" required>
-
-        <label for="gf">GF:</label>
-        <input type="number" id="gf" name="gf" required>
-
-        <label for="ga">GA:</label>
-        <input type="number" id="ga" name="ga" required>
-
+    <form id="add-team-form">
+        <h2>Add Team</h2>
+        <label for="team-name">Team Name:</label>
+        <input type="text" id="team-name" name="team-name" required>
         <button type="submit">Add Team</button>
     </form>
 </body>
